@@ -1,14 +1,24 @@
 import base64
 import openai
 from openai import OpenAI
-import anthropic
-from anthropic import Anthropic, HUMAN_PROMPT, AI_PROMPT
+try:
+    import anthropic
+    from anthropic import Anthropic, HUMAN_PROMPT, AI_PROMPT
+except ImportError:
+    anthropic = None
 from tqdm import tqdm
 from typing import List
-import google.generativeai as genai
+try:
+    import google.generativeai as genai
+except ImportError:
+    genai = None
 import time
-from mistralai.client import MistralClient
-from mistralai.models.chat_completion import ChatMessage
+try:
+    from mistralai.client import MistralClient
+    from mistralai.models.chat_completion import ChatMessage
+except ImportError:
+    MistralClient = None
+    ChatMessage = None
 
 import re
 

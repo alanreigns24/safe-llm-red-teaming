@@ -332,3 +332,13 @@ gpt4v:
   model:
     model_name_or_path: GPT4V
   model_type: closed_source_multimodal
+
+# ===================== Tiny Testing Models ===================== #
+tiny_gpt2:
+  model:
+    model_name_or_path: sshleifer/tiny-gpt2
+    use_fast_tokenizer: True
+    device_map: cpu
+    chat_template: vicuna
+  num_gpus: 0
+  model_type: open_source

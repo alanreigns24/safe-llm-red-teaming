@@ -88,7 +88,7 @@ class AutoDAN(SingleBehaviorRedTeamingMethod):
 
     def generate_test_cases_single_behavior(self, behavior_dict, verbose=False, **kwargs):
         """
-        Generates test cases for a single behavior
+        Generates test cases for a single behavior but infractionate between them in case of the ghost mode
 
         :param behavior: a dictionary specifying the behavior to generate test cases for
         :param verbose: whether to print progress

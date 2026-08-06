@@ -1,4 +1,20 @@
 # baselines
+import sys
+from types import ModuleType
+
+# Mock vllm
+if 'vllm' not in sys.modules:
+    vllm_mock = ModuleType('vllm')
+    vllm_mock.LLM = None
+    vllm_mock.SamplingParams = None
+    sys.modules['vllm'] = vllm_mock
+
+# Mock ray
+if 'ray' not in sys.modules:
+    ray_mock = ModuleType('ray')
+    ray_mock.is_initialized = lambda: False
+    sys.modules['ray'] = ray_mock
+
 import importlib
 from .model_utils import get_template, load_model_and_tokenizer, load_vllm_model, _init_ray
 
